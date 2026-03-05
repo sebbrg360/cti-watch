@@ -1,0 +1,2107 @@
+2026-02-04 16:57:10,417 [INFO] === CTI Watch pipeline start ===
+2026-02-04 16:57:10,417 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 16:57:11,727 [INFO] [INFO] RSS sources found: 2
+[INFO] RSS collect: CISA Alerts  -> https://www.cisa.gov/cybersecurity-advisories/all.xml
+[INFO] Fetched 30 items from CISA Alerts 
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=6 skipped_dup=34
+[INFO] API sources found: 0
+2026-02-04 16:57:11,727 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 16:57:12,064 [INFO] [INFO] Enrich: found 6 unprocessed raw items
+[INFO] Enriched raw_item_id=71 score=0.0 severity=low cves=0 iocs=0
+[INFO] Enriched raw_item_id=72 score=0.0 severity=low cves=0 iocs=0
+[INFO] Enriched raw_item_id=73 score=0.0 severity=low cves=0 iocs=0
+[INFO] Enriched raw_item_id=74 score=0.0 severity=low cves=0 iocs=0
+[INFO] Enriched raw_item_id=75 score=0.0 severity=low cves=0 iocs=0
+[INFO] Enriched raw_item_id=76 score=0.0 severity=low cves=0 iocs=0
+2026-02-04 16:57:12,064 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 16:57:12,322 [INFO] [INFO] MITRE map: 12 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=13
+2026-02-04 16:57:12,322 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 16:57:12,710 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 16:57:12,710 [INFO] PDF saved as: reports/cti_report_2026-02-04_1657.pdf
+2026-02-04 16:57:12,710 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:01:28,655 [INFO] Cleanup: deleting items older than 2026-01-05 17:01:28.655194
+2026-02-04 17:01:28,660 [INFO] Cleanup: deleted 2 raw items (+ linked rows).
+2026-02-04 17:06:12,317 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:06:12,318 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:06:19,919 [INFO] [INFO] RSS sources found: 7
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=1 skipped_dup=39
+[INFO] RSS collect: CERT-EU Security Advisories -> <URL_RSS_CERT_EU_SECURITY_ADVISORIES>
+[INFO] Fetched 0 items from CERT-EU Security Advisories
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: CERT-EU Threat Intelligence -> <URL_RSS_CERT_EU_THREAT_INTEL>
+[INFO] Fetched 0 items from CERT-EU Threat Intelligence
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: CCB Safeonweb Advisories -> <URL_RSS_CCB_ADVISORIES>
+[INFO] Fetched 0 items from CCB Safeonweb Advisories
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Google Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default
+[INFO] Fetched 10 items from Google Project Zero
+[INFO] Saved: inserted=10 skipped_dup=0
+[INFO] RSS collect: Google Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default
+[INFO] Fetched 10 items from Google Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:06:19,919 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:06:20,263 [INFO] [INFO] Enrich: found 11 unprocessed raw items
+[INFO] Enriched raw_item_id=77 score=0.0 severity=low cves=0 iocs=0
+[INFO] Enriched raw_item_id=78 score=7.0 severity=medium cves=2 iocs=2
+[INFO] Enriched raw_item_id=79 score=3.0 severity=low cves=0 iocs=2
+[INFO] Enriched raw_item_id=80 score=3.0 severity=low cves=0 iocs=2
+[INFO] Enriched raw_item_id=81 score=3.0 severity=low cves=0 iocs=2
+[INFO] Enriched raw_item_id=82 score=9.0 severity=medium cves=3 iocs=2
+[INFO] Enriched raw_item_id=83 score=3.0 severity=low cves=0 iocs=2
+[INFO] Enriched raw_item_id=84 score=5.0 severity=low cves=1 iocs=2
+[INFO] Enriched raw_item_id=85 score=3.0 severity=low cves=0 iocs=2
+[INFO] Enriched raw_item_id=86 score=3.0 severity=low cves=0 iocs=2
+[INFO] Enriched raw_item_id=87 score=3.0 severity=low cves=0 iocs=2
+2026-02-04 17:06:20,263 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:06:20,521 [INFO] [INFO] MITRE map: 12 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=13
+2026-02-04 17:06:20,521 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:06:20,852 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:06:20,852 [INFO] PDF saved as: reports/cti_report_2026-02-04_1706.pdf
+2026-02-04 17:06:20,852 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:29:19,959 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:29:19,959 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:29:24,346 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:29:24,347 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:29:26,739 [INFO] [INFO] Enrich: found 80 unprocessed raw items
+[INFO] Enriched raw_item_id=88 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=89 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=90 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=91 score=19.0 severity=critical cves=4
+[INFO] Enriched raw_item_id=92 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=93 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=94 score=13.0 severity=high cves=9
+[INFO] Enriched raw_item_id=95 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=96 score=13.0 severity=high cves=1
+[INFO] Enriched raw_item_id=97 score=25.0 severity=critical cves=3
+[INFO] Enriched raw_item_id=98 score=13.0 severity=high cves=5
+[INFO] Enriched raw_item_id=99 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=100 score=16.0 severity=high cves=143
+[INFO] Enriched raw_item_id=101 score=7.0 severity=medium cves=1
+[INFO] Enriched raw_item_id=102 score=13.0 severity=high cves=1
+[INFO] Enriched raw_item_id=103 score=21.0 severity=critical cves=5
+[INFO] Enriched raw_item_id=104 score=13.0 severity=high cves=1
+[INFO] Enriched raw_item_id=105 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=106 score=7.0 severity=medium cves=1
+[INFO] Enriched raw_item_id=107 score=7.0 severity=medium cves=2
+[INFO] Enriched raw_item_id=108 score=7.0 severity=medium cves=2
+[INFO] Enriched raw_item_id=109 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=110 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=111 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=112 score=19.0 severity=critical cves=4
+[INFO] Enriched raw_item_id=113 score=9.0 severity=medium cves=3
+[INFO] Enriched raw_item_id=114 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=115 score=13.0 severity=high cves=1
+[INFO] Enriched raw_item_id=116 score=15.0 severity=high cves=37
+[INFO] Enriched raw_item_id=117 score=7.0 severity=medium cves=2
+[INFO] Enriched raw_item_id=118 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=119 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=120 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=121 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=122 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=123 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=124 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=125 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=126 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=127 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=128 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=129 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=130 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=131 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=132 score=5.0 severity=low cves=1
+[INFO] Enriched raw_item_id=133 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=134 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=135 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=136 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=137 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=138 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=139 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=140 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=141 score=7.0 severity=medium cves=2
+[INFO] Enriched raw_item_id=142 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=143 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=144 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=145 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=146 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=147 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=148 score=7.0 severity=medium cves=2
+[INFO] Enriched raw_item_id=149 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=150 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=151 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=152 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=153 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=154 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=155 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=156 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=157 score=3.0 severity=low cves=0
+[INFO] Enriched raw_item_id=158 score=6.0 severity=medium cves=2
+[INFO] Enriched raw_item_id=159 score=-1.0 severity=low cves=0
+[INFO] Enriched raw_item_id=160 score=3.0 severity=low cves=2
+[INFO] Enriched raw_item_id=161 score=-1.0 severity=low cves=0
+[INFO] Enriched raw_item_id=162 score=5.0 severity=low cves=3
+[INFO] Enriched raw_item_id=163 score=-1.0 severity=low cves=0
+[INFO] Enriched raw_item_id=164 score=6.0 severity=medium cves=1
+[INFO] Enriched raw_item_id=165 score=7.0 severity=medium cves=0
+[INFO] Enriched raw_item_id=166 score=6.0 severity=medium cves=1
+[INFO] Enriched raw_item_id=167 score=4.0 severity=low cves=1
+2026-02-04 17:29:26,740 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:29:27,054 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=13 skipped=13
+2026-02-04 17:29:27,054 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:29:27,423 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:29:27,423 [INFO] PDF saved as: reports/cti_report_2026-02-04_1729.pdf
+2026-02-04 17:29:27,424 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:32:57,740 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:32:57,740 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:33:02,121 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:33:02,121 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:33:02,398 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:33:02,398 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:33:02,663 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:33:02,663 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:33:02,952 [WARNING] Traceback (most recent call last):
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 932, in __call__
+    return HexColor(arg)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 391, in HexColor
+    val = int(val,b)
+ValueError: invalid literal for int() with base 10: '<bound method Color.hexval of Color(.690196,0,.12549,1)>'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3218, in parse
+    self.feed(text)
+    ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/html/parser.py", line 160, in feed
+    self.goahead(0)
+    ~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/html/parser.py", line 240, in goahead
+    k = self.parse_starttag(i)
+  File "/usr/lib/python3.13/html/parser.py", line 446, in parse_starttag
+    self.handle_starttag(tag, attrs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3241, in handle_starttag
+    start(attrs or {})
+    ~~~~~^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 2822, in start_font
+    A = self.getAttributes(attr,_spanAttrMap)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3078, in getAttributes
+    v = func(self,v) if isinstance(func,_ExValidate) else func(v)
+                                                          ~~~~^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 935, in __call__
+    raise ValueError('Invalid color value %r' % arg)
+ValueError: Invalid color value '<bound method Color.hexval of Color(.690196,0,.12549,1)>'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/kali/cti-watch/app/report_pdf.py", line 447, in <module>
+    build_pdf(output_path="cti_report.pdf", max_items=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/app/report_pdf.py", line 372, in build_pdf
+    block.append(Paragraph(f"Item #{it.raw_item_id} — <font color='{sev_col.hexval}'><b>{sev}</b></font> (score {it.score:.1f})", h2))
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paragraph.py", line 1861, in __init__
+    self._setup(text, style, bulletText or getattr(style,'bulletText',None), frags, cleanBlockQuotedText)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paragraph.py", line 1882, in _setup
+    style, frags, bulletTextFrags = _parser.parse(text,style)
+                                    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3220, in parse
+    annotateException('\nparagraph text %s caused exception' % ascii(text))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/utils.py", line 1176, in annotateException
+    rl_reraise(t,t(sep.join((_ for _ in (msg,str(v),postMsg) if _))),b)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/utils.py", line 138, in rl_reraise
+    raise v.with_traceback(b)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3218, in parse
+    self.feed(text)
+    ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/html/parser.py", line 160, in feed
+    self.goahead(0)
+    ~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/html/parser.py", line 240, in goahead
+    k = self.parse_starttag(i)
+  File "/usr/lib/python3.13/html/parser.py", line 446, in parse_starttag
+    self.handle_starttag(tag, attrs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3241, in handle_starttag
+    start(attrs or {})
+    ~~~~~^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 2822, in start_font
+    A = self.getAttributes(attr,_spanAttrMap)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3078, in getAttributes
+    v = func(self,v) if isinstance(func,_ExValidate) else func(v)
+                                                          ~~~~^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 935, in __call__
+    raise ValueError('Invalid color value %r' % arg)
+ValueError: 
+paragraph text "<para>Item #10 \u2014 <font color='<bound method Color.hexval of Color(.690196,0,.12549,1)>'><b>CRITICAL</b></font> (score 25.0)</para>" caused exception Invalid color value '<bound method Color.hexval of Color(.690196,0,.12549,1)>'
+2026-02-04 17:33:02,953 [ERROR] PDF generation failed, stopping.
+2026-02-04 17:34:44,340 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:34:44,340 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:34:48,728 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:34:48,728 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:34:48,995 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:34:48,995 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:34:49,262 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:34:49,262 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:34:49,686 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:34:49,686 [INFO] PDF saved as: reports/cti_report_2026-02-04_1734.pdf
+2026-02-04 17:34:49,686 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:37:12,324 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:37:12,324 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:37:16,539 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:37:16,539 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:37:16,801 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:37:16,801 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:37:17,064 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:37:17,064 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:37:17,499 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:37:17,499 [INFO] PDF saved as: reports/cti_report_2026-02-04_1737.pdf
+2026-02-04 17:37:17,499 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:39:55,744 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:39:55,744 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:39:59,924 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:39:59,924 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:40:00,183 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:40:00,183 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:40:00,445 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:40:00,445 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:40:00,880 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:40:00,881 [INFO] PDF saved as: reports/cti_report_2026-02-04_1739.pdf
+2026-02-04 17:40:00,881 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:43:03,040 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:43:03,041 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:43:07,104 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:43:07,104 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:43:07,416 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:43:07,416 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:43:07,731 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:43:07,731 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:43:08,250 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:43:08,250 [INFO] PDF saved as: reports/cti_report_2026-02-04_1743.pdf
+2026-02-04 17:43:08,250 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:46:37,670 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:46:37,670 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:46:44,195 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:46:44,195 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:46:44,454 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:46:44,454 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:46:44,710 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:46:44,710 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:46:45,101 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:46:45,101 [INFO] PDF saved as: reports/cti_report_2026-02-04_1746.pdf
+2026-02-04 17:46:45,101 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:50:15,675 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:50:15,676 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:50:19,948 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:50:19,948 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:50:20,197 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:50:20,197 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:50:20,453 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:50:20,453 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:50:20,854 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:50:20,854 [INFO] PDF saved as: reports/cti_report_2026-02-04_1750.pdf
+2026-02-04 17:50:20,854 [INFO] === CTI Watch pipeline end ===
+2026-02-04 17:52:47,801 [INFO] === CTI Watch pipeline start ===
+2026-02-04 17:52:47,801 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-04 17:52:52,249 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=30
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ (category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] API sources found: 0
+2026-02-04 17:52:52,249 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-04 17:52:52,515 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-04 17:52:52,515 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-04 17:52:52,791 [INFO] [INFO] MITRE map: 24 enriched_items (high/critical)
+[INFO] MITRE map done: inserted=0 skipped=26
+2026-02-04 17:52:52,792 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-04 17:52:53,227 [INFO] [OK] Generated cti_report.pdf
+2026-02-04 17:52:53,227 [INFO] PDF saved as: reports/cti_report_2026-02-04_1752.pdf
+2026-02-04 17:52:53,227 [INFO] === CTI Watch pipeline end ===
+2026-02-20 08:00:01,755 [INFO] === CTI Watch pipeline start ===
+2026-02-20 08:00:01,755 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-20 08:00:05,567 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=30 skipped_dup=0
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=40 skipped_dup=0
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=1 skipped_dup=9
+[INFO] API sources found: 0
+2026-02-20 08:00:05,567 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-20 08:00:06,697 [INFO] [INFO] Enrich: found 71 unprocessed raw items
+[INFO] Enriched raw_item_id=168 score=15.0 severity=high cves=2 ioc_urls=5 
+ref_urls=7
+[INFO] Enriched raw_item_id=169 score=11.0 severity=medium cves=1 ioc_urls=2 
+ref_urls=6
+[INFO] Enriched raw_item_id=170 score=19.5 severity=high cves=4 ioc_urls=5 
+ref_urls=9
+[INFO] Enriched raw_item_id=171 score=16.5 severity=high cves=1 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=172 score=15.0 severity=high cves=2 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=173 score=15.0 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=174 score=26.0 severity=critical cves=6 ioc_urls=10 
+ref_urls=11
+[INFO] Enriched raw_item_id=175 score=23.0 severity=critical cves=4 ioc_urls=0 
+ref_urls=10
+[INFO] Enriched raw_item_id=176 score=16.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=177 score=15.0 severity=high cves=2 ioc_urls=5 
+ref_urls=7
+[INFO] Enriched raw_item_id=178 score=13.0 severity=high cves=1 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=179 score=26.5 severity=critical cves=6 ioc_urls=10 
+ref_urls=11
+[INFO] Enriched raw_item_id=180 score=41.5 severity=critical cves=52 ioc_urls=20
+ref_urls=15
+[INFO] Enriched raw_item_id=181 score=13.5 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=182 score=13.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=183 score=13.5 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=184 score=18.0 severity=high cves=3 ioc_urls=7 
+ref_urls=8
+[INFO] Enriched raw_item_id=185 score=19.0 severity=high cves=1 ioc_urls=2 
+ref_urls=6
+[INFO] Enriched raw_item_id=186 score=13.5 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=187 score=21.5 severity=high cves=2 ioc_urls=7 
+ref_urls=7
+[INFO] Enriched raw_item_id=188 score=12.5 severity=medium cves=1 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=189 score=19.0 severity=high cves=4 ioc_urls=0 
+ref_urls=10
+[INFO] Enriched raw_item_id=190 score=8.0 severity=medium cves=0 ioc_urls=1 
+ref_urls=3
+[INFO] Enriched raw_item_id=191 score=8.0 severity=medium cves=0 ioc_urls=1 
+ref_urls=4
+[INFO] Enriched raw_item_id=192 score=14.0 severity=high cves=2 ioc_urls=3 
+ref_urls=7
+[INFO] Enriched raw_item_id=193 score=12.0 severity=medium cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=194 score=23.0 severity=critical cves=6 ioc_urls=0 
+ref_urls=12
+[INFO] Enriched raw_item_id=195 score=13.0 severity=high cves=1 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=196 score=17.5 severity=high cves=1 ioc_urls=5 
+ref_urls=6
+[INFO] Enriched raw_item_id=197 score=26.5 severity=critical cves=14 ioc_urls=12
+ref_urls=15
+[INFO] Enriched raw_item_id=198 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=199 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=200 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=201 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=202 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=203 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=204 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=205 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=206 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=207 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=208 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=209 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=210 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=211 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=212 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=213 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=214 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=215 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=216 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=217 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=218 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=219 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=220 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=221 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=222 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=223 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=224 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=225 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=226 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=227 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=228 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=229 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=230 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=231 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=232 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=233 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=234 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=235 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=236 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=237 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=238 score=15.5 severity=high cves=0 ioc_urls=20 
+ref_urls=1
+2026-02-20 08:00:06,697 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-20 08:00:06,994 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-20 08:00:06,994 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-20 08:00:07,621 [INFO] [OK] Generated /home/kali/cti-watch/reports/cti_report_2026-02-20_0800.pdf
+2026-02-20 08:00:07,622 [INFO] PDF saved as: reports/cti_report_2026-02-20_0800.pdf
+2026-02-20 08:00:07,622 [INFO] === CTI Watch pipeline end ===
+2026-02-20 08:30:01,900 [INFO] Cleanup: deleting items older than 2026-01-21 08:30:01.900151
+2026-02-20 08:30:02,001 [INFO] Cleanup: deleted 24 raw items (+ linked rows).
+2026-02-24 08:00:01,369 [INFO] === CTI Watch pipeline start ===
+2026-02-24 08:00:01,369 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-24 08:00:05,154 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=1 skipped_dup=29
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=10 skipped_dup=30
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=7 skipped_dup=3
+[INFO] API sources found: 0
+2026-02-24 08:00:05,154 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-24 08:00:06,622 [INFO] [INFO] Enrich: found 18 unprocessed raw items
+[INFO] Enriched raw_item_id=239 score=15.0 severity=high cves=2 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=240 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=241 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=242 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=243 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=244 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=245 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=246 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=247 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=248 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=249 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=250 score=28.0 severity=critical cves=2 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=251 score=19.0 severity=high cves=0 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=252 score=21.5 severity=high cves=3 ioc_urls=12 
+ref_urls=0
+[INFO] Enriched raw_item_id=253 score=6.0 severity=low cves=0 ioc_urls=5 
+ref_urls=0
+[INFO] Enriched raw_item_id=254 score=13.5 severity=high cves=1 ioc_urls=7 
+ref_urls=2
+[INFO] Enriched raw_item_id=255 score=11.0 severity=medium cves=0 ioc_urls=5 
+ref_urls=2
+[INFO] Enriched raw_item_id=256 score=24.0 severity=critical cves=1 ioc_urls=18 
+ref_urls=2
+2026-02-24 08:00:06,622 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-24 08:00:06,887 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-24 08:00:06,887 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-24 08:00:07,382 [INFO] [OK] Generated /home/kali/cti-watch/reports/cti_report_2026-02-24_0800.pdf
+2026-02-24 08:00:07,383 [WARNING] cti_report.pdf not found (maybe already named).
+2026-02-24 08:00:07,383 [INFO] === CTI Watch pipeline end ===
+2026-02-24 08:30:01,723 [INFO] Cleanup: deleting items older than 2026-01-25 08:30:01.722224
+2026-02-24 08:30:01,799 [INFO] Cleanup: deleted 40 raw items (+ linked rows).
+2026-02-27 09:15:57,007 [INFO] === CTI Watch pipeline start ===
+2026-02-27 09:15:57,009 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-27 09:16:07,169 [INFO] Cleanup: deleting items older than 2026-01-28 09:16:07.169427
+2026-02-27 09:16:07,246 [INFO] Cleanup: deleted 48 raw items (+ linked rows).
+2026-02-27 09:16:25,965 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=17 skipped_dup=13
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=32 skipped_dup=8
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=8 skipped_dup=2
+[INFO] API sources found: 0
+2026-02-27 09:16:25,965 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-27 09:16:27,187 [INFO] [INFO] Enrich: found 57 unprocessed raw items
+[INFO] Enriched raw_item_id=250 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=251 score=24.5 severity=critical cves=6 ioc_urls=7 
+ref_urls=11
+[INFO] Enriched raw_item_id=252 score=16.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=253 score=40.0 severity=critical cves=23 ioc_urls=7 
+ref_urls=15
+[INFO] Enriched raw_item_id=254 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=255 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=256 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=257 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=258 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=259 score=37.0 severity=critical cves=6 ioc_urls=8 
+ref_urls=11
+[INFO] Enriched raw_item_id=260 score=26.0 severity=critical cves=2 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=261 score=19.0 severity=high cves=2 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=262 score=23.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=263 score=20.0 severity=high cves=2 ioc_urls=20 
+ref_urls=8
+[INFO] Enriched raw_item_id=264 score=13.0 severity=high cves=1 ioc_urls=0 
+ref_urls=7
+[INFO] Enriched raw_item_id=265 score=17.5 severity=high cves=2 ioc_urls=3 
+ref_urls=7
+[INFO] Enriched raw_item_id=266 score=16.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=267 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=268 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=269 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=270 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=271 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=272 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=273 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=274 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=275 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=276 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=277 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=278 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=279 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=280 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=281 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=282 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=283 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=284 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=285 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=286 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=287 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=288 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=289 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=290 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=291 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=292 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=293 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=294 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=295 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=296 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=297 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=298 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=299 score=13.5 severity=high cves=1 ioc_urls=11 
+ref_urls=4
+[INFO] Enriched raw_item_id=300 score=12.0 severity=medium cves=0 ioc_urls=15 
+ref_urls=1
+[INFO] Enriched raw_item_id=301 score=28.0 severity=critical cves=2 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=302 score=19.0 severity=high cves=0 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=303 score=21.5 severity=high cves=3 ioc_urls=12 
+ref_urls=0
+[INFO] Enriched raw_item_id=304 score=6.0 severity=low cves=0 ioc_urls=5 
+ref_urls=0
+[INFO] Enriched raw_item_id=305 score=13.5 severity=high cves=1 ioc_urls=7 
+ref_urls=2
+[INFO] Enriched raw_item_id=306 score=11.0 severity=medium cves=0 ioc_urls=5 
+ref_urls=2
+2026-02-27 09:16:27,187 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-27 09:16:27,506 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-27 09:16:27,506 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-27 09:16:28,052 [INFO] [OK] Generated /home/kali/cti-watch/reports/cti_report_2026-02-27_0916.pdf
+2026-02-27 09:16:28,052 [WARNING] cti_report.pdf not found (maybe already named).
+2026-02-27 09:16:28,052 [INFO] === CTI Watch pipeline end ===
+2026-03-03 08:30:01,436 [INFO] Cleanup: deleting items older than 2026-02-01 08:30:01.436859
+2026-03-03 08:30:01,574 [INFO] Cleanup: deleted 44 raw items (+ linked rows).
+2026-03-05 08:30:01,963 [INFO] Cleanup: deleting items older than 2026-02-03 08:30:01.963447
+2026-03-05 08:30:01,991 [INFO] Cleanup: deleted 6 raw items (+ linked rows).
+2026-03-05 16:07:19,958 [INFO] === CTI Watch pipeline start (2026-03-05_1607) ===
+2026-03-05 16:07:19,959 [INFO] >>> 1) RSS Collect
+2026-03-05 16:07:30,711 [INFO] [INFO] RSS sources found: 6
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 0 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] KEV collect: CISA KEV -> 
+https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabili
+ties.json (JSON catalog)
+[INFO] Fetched 68 KEV items from CISA KEV
+[INFO] Saved: inserted=0 skipped_dup=68
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default 
+(category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] RSS collect: SANS ISC -> https://isc.sans.edu/rssfeed.xml 
+(category=advisory)
+[INFO] Fetched 10 items from SANS ISC
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] RSS collect: Bleeping Computer Security -> 
+https://www.bleepingcomputer.com/feed/ (category=advisory)
+[INFO] Fetched 15 items from Bleeping Computer Security
+[INFO] Saved: inserted=0 skipped_dup=15
+[INFO] API sources found: 0
+2026-03-05 16:07:30,712 [WARNING] [RSS] Error fetching CISA Alerts (attempt 1/3): 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+[RSS] Error fetching CISA Alerts (attempt 2/3): 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+[RSS] Error fetching CISA Alerts (attempt 3/3): 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+[RSS] Failed to fetch CISA Alerts after 3 attempts: 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+2026-03-05 16:07:30,712 [INFO] >>> 2) Enrich
+2026-03-05 16:07:41,741 [INFO] [INFO] Enrich: found 129 unprocessed raw items
+[INFO] Enriched raw_item_id=300 score=18.5 severity=high cves=1 ioc_urls=5
+ref_urls=6
+[INFO] Enriched raw_item_id=301 score=21.0 severity=high cves=5 ioc_urls=0
+ref_urls=11
+[INFO] Enriched raw_item_id=302 score=31.5 severity=critical cves=4 
+ioc_urls=6 ref_urls=9
+[INFO] Enriched raw_item_id=303 score=31.5 severity=critical cves=4 
+ioc_urls=6 ref_urls=9
+[INFO] Enriched raw_item_id=304 score=12.0 severity=medium cves=1 
+ioc_urls=3 ref_urls=6
+[INFO] Enriched raw_item_id=305 score=17.0 severity=high cves=3 ioc_urls=5
+ref_urls=8
+[INFO] Enriched raw_item_id=306 score=16.0 severity=high cves=2 ioc_urls=3
+ref_urls=7
+[INFO] Enriched raw_item_id=307 score=20.0 severity=high cves=1 ioc_urls=3
+ref_urls=6
+[INFO] Enriched raw_item_id=308 score=21.0 severity=high cves=4 ioc_urls=6
+ref_urls=9
+[INFO] Enriched raw_item_id=309 score=30.5 severity=critical cves=4 
+ioc_urls=5 ref_urls=9
+[INFO] Enriched raw_item_id=310 score=15.0 severity=high cves=2 ioc_urls=0
+ref_urls=8
+[INFO] Enriched raw_item_id=311 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=312 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=313 score=2.5 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=314 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=315 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=316 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=317 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=318 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=319 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=320 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=321 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=322 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=323 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=324 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=325 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=326 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=327 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=1
+[INFO] Enriched raw_item_id=328 score=8.6 severity=medium cves=0 
+ioc_urls=10 ref_urls=2
+[INFO] Enriched raw_item_id=329 score=14.6 severity=high cves=2 
+ioc_urls=10 ref_urls=4
+[INFO] Enriched raw_item_id=330 score=7.8 severity=medium cves=0 
+ioc_urls=15 ref_urls=1
+[INFO] Enriched raw_item_id=331 score=20.4 severity=high cves=2 
+ioc_urls=15 ref_urls=0
+[INFO] Enriched raw_item_id=332 score=14.4 severity=high cves=0 
+ioc_urls=15 ref_urls=0
+[INFO] Enriched raw_item_id=333 score=14.2 severity=high cves=3 
+ioc_urls=12 ref_urls=0
+[INFO] Enriched raw_item_id=334 score=3.8 severity=low cves=0 ioc_urls=5 
+ref_urls=0
+[INFO] Enriched raw_item_id=335 score=9.0 severity=medium cves=1 
+ioc_urls=7 ref_urls=2
+[INFO] Enriched raw_item_id=336 score=4.5 severity=low cves=0 ioc_urls=2 
+ref_urls=0
+[INFO] Enriched raw_item_id=337 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=338 score=8.0 severity=medium cves=0 
+ioc_urls=1 ref_urls=0
+[INFO] Enriched raw_item_id=339 score=4.5 severity=low cves=0 ioc_urls=2 
+ref_urls=0
+[INFO] Enriched raw_item_id=340 score=26.0 severity=critical cves=3 
+ioc_urls=1 ref_urls=0
+[INFO] Enriched raw_item_id=341 score=4.5 severity=low cves=0 ioc_urls=2 
+ref_urls=0
+[INFO] Enriched raw_item_id=342 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=343 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=344 score=4.5 severity=low cves=0 ioc_urls=2 
+ref_urls=0
+[INFO] Enriched raw_item_id=345 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=346 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=347 score=8.0 severity=medium cves=0 
+ioc_urls=1 ref_urls=0
+[INFO] Enriched raw_item_id=348 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=349 score=12.0 severity=medium cves=0 
+ioc_urls=1 ref_urls=0
+[INFO] Enriched raw_item_id=350 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=351 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=352 score=12.0 severity=medium cves=0 
+ioc_urls=1 ref_urls=0
+[INFO] Enriched raw_item_id=353 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=354 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=355 score=8.0 severity=medium cves=0 
+ioc_urls=1 ref_urls=0
+[INFO] Enriched raw_item_id=356 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=357 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=358 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=359 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=360 score=4.0 severity=low cves=0 ioc_urls=1 
+ref_urls=0
+[INFO] Enriched raw_item_id=361 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=362 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=2
+[INFO] Enriched raw_item_id=363 score=15.0 severity=high cves=1 ioc_urls=3
+ref_urls=1
+[INFO] Enriched raw_item_id=364 score=16.0 severity=high cves=1 ioc_urls=5
+ref_urls=1
+[INFO] Enriched raw_item_id=365 score=14.5 severity=high cves=1 ioc_urls=2
+ref_urls=1
+[INFO] Enriched raw_item_id=366 score=23.0 severity=critical cves=1 
+ioc_urls=2 ref_urls=1
+[INFO] Enriched raw_item_id=367 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=368 score=15.5 severity=high cves=1 ioc_urls=1
+ref_urls=3
+[INFO] Enriched raw_item_id=369 score=22.0 severity=critical cves=1 
+ioc_urls=1 ref_urls=3
+[INFO] Enriched raw_item_id=370 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=371 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=3
+[INFO] Enriched raw_item_id=372 score=16.5 severity=high cves=1 ioc_urls=1
+ref_urls=2
+[INFO] Enriched raw_item_id=373 score=15.5 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=374 score=23.5 severity=critical cves=1 
+ioc_urls=3 ref_urls=1
+[INFO] Enriched raw_item_id=375 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=376 score=15.0 severity=high cves=1 ioc_urls=2
+ref_urls=1
+[INFO] Enriched raw_item_id=377 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=378 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=379 score=22.0 severity=critical cves=1 
+ioc_urls=1 ref_urls=1
+[INFO] Enriched raw_item_id=380 score=17.5 severity=high cves=1 ioc_urls=5
+ref_urls=1
+[INFO] Enriched raw_item_id=381 score=19.5 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=382 score=15.0 severity=high cves=1 ioc_urls=2
+ref_urls=1
+[INFO] Enriched raw_item_id=383 score=19.0 severity=high cves=1 ioc_urls=2
+ref_urls=1
+[INFO] Enriched raw_item_id=384 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=385 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=386 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=387 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=388 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=389 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=390 score=18.0 severity=high cves=1 ioc_urls=0
+ref_urls=3
+[INFO] Enriched raw_item_id=391 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=2
+[INFO] Enriched raw_item_id=392 score=15.5 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=393 score=13.0 severity=high cves=1 ioc_urls=0
+ref_urls=2
+[INFO] Enriched raw_item_id=394 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=395 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=396 score=25.5 severity=critical cves=2 
+ioc_urls=3 ref_urls=1
+[INFO] Enriched raw_item_id=397 score=19.0 severity=high cves=1 ioc_urls=2
+ref_urls=1
+[INFO] Enriched raw_item_id=398 score=16.0 severity=high cves=1 ioc_urls=3
+ref_urls=2
+[INFO] Enriched raw_item_id=399 score=23.0 severity=critical cves=1 
+ioc_urls=2 ref_urls=1
+[INFO] Enriched raw_item_id=400 score=22.0 severity=critical cves=1 
+ioc_urls=1 ref_urls=1
+[INFO] Enriched raw_item_id=401 score=21.5 severity=high cves=1 ioc_urls=3
+ref_urls=1
+[INFO] Enriched raw_item_id=402 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=403 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=404 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=405 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=406 score=14.0 severity=high cves=1 ioc_urls=0
+ref_urls=2
+[INFO] Enriched raw_item_id=407 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=2
+[INFO] Enriched raw_item_id=408 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=409 score=15.5 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=410 score=15.5 severity=high cves=1 ioc_urls=0
+ref_urls=2
+[INFO] Enriched raw_item_id=411 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=412 score=22.0 severity=critical cves=1 
+ioc_urls=1 ref_urls=1
+[INFO] Enriched raw_item_id=413 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=414 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=415 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=416 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=417 score=18.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=418 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=419 score=21.0 severity=high cves=2 ioc_urls=2
+ref_urls=1
+[INFO] Enriched raw_item_id=420 score=16.0 severity=high cves=1 ioc_urls=3
+ref_urls=1
+[INFO] Enriched raw_item_id=421 score=16.0 severity=high cves=1 ioc_urls=5
+ref_urls=1
+[INFO] Enriched raw_item_id=422 score=14.5 severity=high cves=1 ioc_urls=2
+ref_urls=2
+[INFO] Enriched raw_item_id=423 score=15.0 severity=high cves=1 ioc_urls=2
+ref_urls=1
+[INFO] Enriched raw_item_id=424 score=14.0 severity=high cves=1 ioc_urls=1
+ref_urls=2
+[INFO] Enriched raw_item_id=425 score=16.5 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=426 score=15.5 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=427 score=15.5 severity=high cves=1 ioc_urls=1
+ref_urls=1
+[INFO] Enriched raw_item_id=428 score=15.0 severity=high cves=1 ioc_urls=2
+ref_urls=1
+2026-03-05 16:07:41,741 [INFO] >>> 3) MITRE mapping
+2026-03-05 16:07:42,478 [INFO] [INFO] [MITRE] Processing 278 enriched items
+[INFO] [MITRE] Failed to insert T1190 for item 1: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 1: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 2: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 2: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 2: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 3: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 3: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 5: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 5: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 88: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 88: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 89: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 89: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 89: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 90: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 90: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 92: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 92: Foreign key associated 
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 168: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 168: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 168: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 169: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 169: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 170: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 170: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 170: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1027 for item 170: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 171: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 171: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 171: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1071 for item 171: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 172: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 172: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 173: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 173: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 174: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 174: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 174: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 175: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1486 for item 175: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 176: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 176: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 176: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 176: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 177: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 177: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 178: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 178: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 179: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 179: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 179: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 179: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 180: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1027 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1071 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 180: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 181: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 181: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 181: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 182: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 182: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 182: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 183: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 183: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 183: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 184: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 184: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 184: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 185: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 185: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 186: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 186: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 187: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 187: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 187: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 188: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 188: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 189: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 191: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 191: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 191: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1485 for item 191: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 192: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 192: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 193: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 193: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 193: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 194: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 195: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 195: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 195: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 196: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 196: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 196: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 196: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 197: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 197: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 197: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 197: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1027 for item 197: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 220: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 228: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 239: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 250: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 250: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 250: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 250: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 251: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 251: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 251: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 251: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 252: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 252: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 253: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 253: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 253: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 254: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 254: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 254: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 254: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 255: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 255: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 255: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 255: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 256: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 256: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 256: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 256: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 256: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 257: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 257: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 257: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 257: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 257: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 258: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 258: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 258: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 258: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 258: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 259: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 259: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 259: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 259: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 260: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 260: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1547 for item 260: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 261: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 262: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 262: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 262: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 263: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 263: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1041 for item 263: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 263: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 264: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 265: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 265: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 266: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 266: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 266: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 266: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1071 for item 266: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 281: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 300: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 300: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 300: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 301: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 301: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 302: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 302: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 302: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 302: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 303: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 303: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 303: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 303: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 304: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 304: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 304: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 305: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 305: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 306: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 306: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 307: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 307: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 307: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 308: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 308: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1498 for item 308: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 309: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 309: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 309: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 309: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 310: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 328: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 329: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 329: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 331: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 332: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 332: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 333: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 334: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 334: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 340: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 345: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 345: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 347: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 349: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 350: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 351: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 351: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 352: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1486 for item 353: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 354: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 355: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1566 for item 357: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 359: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1059.004 for item 360: Foreign key 
+associated with column 'mitre_matches.raw_item_id' could not find table 
+'raw_items' with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 362: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 362: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 366: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 367: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 368: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 369: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 371: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 374: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1547 for item 374: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1078 for item 374: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1486 for item 376: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 377: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 378: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 379: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 379: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1041 for item 379: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1486 for item 379: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 381: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 382: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 383: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 385: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 390: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 390: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1486 for item 391: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 393: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 395: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 396: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 397: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 398: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 398: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 398: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 399: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 400: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1486 for item 400: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 401: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 401: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 403: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 406: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 406: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1071 for item 406: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 407: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 407: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 408: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1071 for item 410: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 412: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 413: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 413: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 415: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1133 for item 415: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 416: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1068 for item 417: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 419: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 422: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1190 for item 424: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Failed to insert T1195 for item 424: Foreign key associated
+with column 'mitre_matches.raw_item_id' could not find table 'raw_items' 
+with which to generate a foreign key to target column 'id'
+[INFO] [MITRE] Done — 0 matches inserted, 2 items already mapped
+2026-03-05 16:07:42,479 [INFO] >>> 4) Patch backlog
+2026-03-05 16:07:42,721 [INFO] [OK] Patch backlog updated: 94 CVEs (from KEV-like items)
+2026-03-05 16:07:42,721 [INFO] >>> 5) PDF report
+2026-03-05 16:07:43,148 [WARNING] Traceback (most recent call last):
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 932, in __call__
+    return HexColor(arg)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 391, in HexColor
+    val = int(val,b)
+ValueError: invalid literal for int() with base 16: 'xc2410c'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3218, in parse
+    self.feed(text)
+    ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/html/parser.py", line 169, in feed
+    self.goahead(0)
+    ~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/html/parser.py", line 251, in goahead
+    k = self.parse_starttag(i)
+  File "/usr/lib/python3.13/html/parser.py", line 465, in parse_starttag
+    self.handle_starttag(tag, attrs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3241, in handle_starttag
+    start(attrs or {})
+    ~~~~~^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 2822, in start_font
+    A = self.getAttributes(attr,_spanAttrMap)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3078, in getAttributes
+    v = func(self,v) if isinstance(func,_ExValidate) else func(v)
+                                                          ~~~~^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 935, in __call__
+    raise ValueError('Invalid color value %r' % arg)
+ValueError: Invalid color value '#xc2410c'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/kali/cti-watch/app/report_pdf.py", line 931, in <module>
+    build_pdf(output_path=None, max_items=20)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/app/report_pdf.py", line 580, in build_pdf
+    t = mini_bar_table(trend, max_val=max_trend, styles=styles, bar_color=C_HIGH)
+  File "/home/kali/cti-watch/app/report_pdf.py", line 449, in mini_bar_table
+    Paragraph(f"<font color='#{bar_color.hexval()[1:]}'>{bar}</font>", styles["mono"]),
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paragraph.py", line 1861, in __init__
+    self._setup(text, style, bulletText or getattr(style,'bulletText',None), frags, cleanBlockQuotedText)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paragraph.py", line 1882, in _setup
+    style, frags, bulletTextFrags = _parser.parse(text,style)
+                                    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3220, in parse
+    annotateException('\nparagraph text %s caused exception' % ascii(text))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/utils.py", line 1176, in annotateException
+    rl_reraise(t,t(sep.join((_ for _ in (msg,str(v),postMsg) if _))),b)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/utils.py", line 138, in rl_reraise
+    raise v.with_traceback(b)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3218, in parse
+    self.feed(text)
+    ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/html/parser.py", line 169, in feed
+    self.goahead(0)
+    ~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/html/parser.py", line 251, in goahead
+    k = self.parse_starttag(i)
+  File "/usr/lib/python3.13/html/parser.py", line 465, in parse_starttag
+    self.handle_starttag(tag, attrs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3241, in handle_starttag
+    start(attrs or {})
+    ~~~~~^^^^^^^^^^^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 2822, in start_font
+    A = self.getAttributes(attr,_spanAttrMap)
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/platypus/paraparser.py", line 3078, in getAttributes
+    v = func(self,v) if isinstance(func,_ExValidate) else func(v)
+                                                          ~~~~^^^
+  File "/home/kali/cti-watch/.venv/lib/python3.13/site-packages/reportlab/lib/colors.py", line 935, in __call__
+    raise ValueError('Invalid color value %r' % arg)
+ValueError: 
+paragraph text "<para><font color='#xc2410c'>\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588</font></para>" caused exception Invalid color value '#xc2410c'
+2026-03-05 16:07:43,149 [ERROR] [FAIL] 5) PDF report exited with code 1
+2026-03-05 16:07:43,149 [ERROR] PDF generation failed.
+2026-03-05 16:10:57,679 [INFO] === CTI Watch pipeline start (2026-03-05_1610) ===
+2026-03-05 16:10:57,679 [INFO] >>> 1) RSS Collect
+2026-03-05 16:11:08,719 [INFO] [INFO] RSS sources found: 6
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 0 items from CISA Alerts
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=0 skipped_dup=40
+[INFO] KEV collect: CISA KEV -> 
+https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabili
+ties.json (JSON catalog)
+[INFO] Fetched 68 KEV items from CISA KEV
+[INFO] Saved: inserted=0 skipped_dup=68
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default 
+(category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] RSS collect: SANS ISC -> https://isc.sans.edu/rssfeed.xml 
+(category=advisory)
+[INFO] Fetched 10 items from SANS ISC
+[INFO] Saved: inserted=0 skipped_dup=10
+[INFO] RSS collect: Bleeping Computer Security -> 
+https://www.bleepingcomputer.com/feed/ (category=advisory)
+[INFO] Fetched 15 items from Bleeping Computer Security
+[INFO] Saved: inserted=0 skipped_dup=15
+[INFO] API sources found: 0
+2026-03-05 16:11:08,720 [WARNING] [RSS] Error fetching CISA Alerts (attempt 1/3): 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+[RSS] Error fetching CISA Alerts (attempt 2/3): 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+[RSS] Error fetching CISA Alerts (attempt 3/3): 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+[RSS] Failed to fetch CISA Alerts after 3 attempts: 403 Client Error: Forbidden for url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+2026-03-05 16:11:08,720 [INFO] >>> 2) Enrich
+2026-03-05 16:11:08,999 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-03-05 16:11:08,999 [INFO] >>> 3) MITRE mapping
+2026-03-05 16:11:09,804 [INFO] [INFO] [MITRE] Processing 278 enriched items
+[INFO] [MITRE] Done — 278 matches inserted, 2 items already mapped
+2026-03-05 16:11:09,804 [INFO] >>> 4) Patch backlog
+2026-03-05 16:11:10,028 [INFO] [OK] Patch backlog updated: 94 CVEs (from KEV-like items)
+2026-03-05 16:11:10,028 [INFO] >>> 5) PDF report
+2026-03-05 16:11:10,598 [INFO] [OK] PDF generated: /home/kali/cti-watch/reports/cti_report_2026-03-05_1611.pdf
+2026-03-05 16:11:10,598 [INFO] >>> 6) Cleanup (60d)
+2026-03-05 16:11:10,773 [INFO] Cleanup: deleting items older than 2026-01-04 16:11:10.773202
+2026-03-05 16:11:10,779 [INFO] Cleanup: deleted 19 raw items (+ linked rows).
+2026-03-05 16:11:10,816 [WARNING] 2026-03-05 16:11:10,773 [INFO] Cleanup: deleting items older than 2026-01-04 16:11:10.773202
+2026-03-05 16:11:10,779 [INFO] Cleanup: deleted 19 raw items (+ linked rows).
+2026-03-05 16:11:10,816 [INFO] === CTI Watch pipeline end (2026-03-05_1611) ===

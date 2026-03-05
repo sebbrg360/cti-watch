@@ -1,0 +1,383 @@
+2026-02-20 08:00:01,755 [INFO] === CTI Watch pipeline start ===
+2026-02-20 08:00:01,755 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-20 08:00:05,567 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=30 skipped_dup=0
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=40 skipped_dup=0
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=1 skipped_dup=9
+[INFO] API sources found: 0
+2026-02-20 08:00:05,567 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-20 08:00:06,697 [INFO] [INFO] Enrich: found 71 unprocessed raw items
+[INFO] Enriched raw_item_id=168 score=15.0 severity=high cves=2 ioc_urls=5 
+ref_urls=7
+[INFO] Enriched raw_item_id=169 score=11.0 severity=medium cves=1 ioc_urls=2 
+ref_urls=6
+[INFO] Enriched raw_item_id=170 score=19.5 severity=high cves=4 ioc_urls=5 
+ref_urls=9
+[INFO] Enriched raw_item_id=171 score=16.5 severity=high cves=1 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=172 score=15.0 severity=high cves=2 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=173 score=15.0 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=174 score=26.0 severity=critical cves=6 ioc_urls=10 
+ref_urls=11
+[INFO] Enriched raw_item_id=175 score=23.0 severity=critical cves=4 ioc_urls=0 
+ref_urls=10
+[INFO] Enriched raw_item_id=176 score=16.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=177 score=15.0 severity=high cves=2 ioc_urls=5 
+ref_urls=7
+[INFO] Enriched raw_item_id=178 score=13.0 severity=high cves=1 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=179 score=26.5 severity=critical cves=6 ioc_urls=10 
+ref_urls=11
+[INFO] Enriched raw_item_id=180 score=41.5 severity=critical cves=52 ioc_urls=20
+ref_urls=15
+[INFO] Enriched raw_item_id=181 score=13.5 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=182 score=13.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=183 score=13.5 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=184 score=18.0 severity=high cves=3 ioc_urls=7 
+ref_urls=8
+[INFO] Enriched raw_item_id=185 score=19.0 severity=high cves=1 ioc_urls=2 
+ref_urls=6
+[INFO] Enriched raw_item_id=186 score=13.5 severity=high cves=1 ioc_urls=6 
+ref_urls=6
+[INFO] Enriched raw_item_id=187 score=21.5 severity=high cves=2 ioc_urls=7 
+ref_urls=7
+[INFO] Enriched raw_item_id=188 score=12.5 severity=medium cves=1 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=189 score=19.0 severity=high cves=4 ioc_urls=0 
+ref_urls=10
+[INFO] Enriched raw_item_id=190 score=8.0 severity=medium cves=0 ioc_urls=1 
+ref_urls=3
+[INFO] Enriched raw_item_id=191 score=8.0 severity=medium cves=0 ioc_urls=1 
+ref_urls=4
+[INFO] Enriched raw_item_id=192 score=14.0 severity=high cves=2 ioc_urls=3 
+ref_urls=7
+[INFO] Enriched raw_item_id=193 score=12.0 severity=medium cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=194 score=23.0 severity=critical cves=6 ioc_urls=0 
+ref_urls=12
+[INFO] Enriched raw_item_id=195 score=13.0 severity=high cves=1 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=196 score=17.5 severity=high cves=1 ioc_urls=5 
+ref_urls=6
+[INFO] Enriched raw_item_id=197 score=26.5 severity=critical cves=14 ioc_urls=12
+ref_urls=15
+[INFO] Enriched raw_item_id=198 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=199 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=200 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=201 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=202 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=203 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=204 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=205 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=206 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=207 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=208 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=209 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=210 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=211 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=212 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=213 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=214 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=215 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=216 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=217 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=218 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=219 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=220 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=221 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=222 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=223 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=224 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=225 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=226 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=227 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=228 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=229 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=230 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=231 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=232 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=233 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=234 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=235 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=236 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=237 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=238 score=15.5 severity=high cves=0 ioc_urls=20 
+ref_urls=1
+2026-02-20 08:00:06,697 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-20 08:00:06,994 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-20 08:00:06,994 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-20 08:00:07,621 [INFO] [OK] Generated /home/kali/cti-watch/reports/cti_report_2026-02-20_0800.pdf
+2026-02-20 08:00:07,622 [INFO] PDF saved as: reports/cti_report_2026-02-20_0800.pdf
+2026-02-20 08:00:07,622 [INFO] === CTI Watch pipeline end ===
+2026-02-20 08:30:01,900 [INFO] Cleanup: deleting items older than 2026-01-21 08:30:01.900151
+2026-02-20 08:30:02,001 [INFO] Cleanup: deleted 24 raw items (+ linked rows).
+2026-02-24 08:00:01,369 [INFO] === CTI Watch pipeline start ===
+2026-02-24 08:00:01,369 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-24 08:00:05,154 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=1 skipped_dup=29
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=10 skipped_dup=30
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=7 skipped_dup=3
+[INFO] API sources found: 0
+2026-02-24 08:00:05,154 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-24 08:00:06,622 [INFO] [INFO] Enrich: found 18 unprocessed raw items
+[INFO] Enriched raw_item_id=239 score=15.0 severity=high cves=2 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=240 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=241 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=242 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=243 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=244 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=245 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=246 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=247 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=248 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=249 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=250 score=28.0 severity=critical cves=2 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=251 score=19.0 severity=high cves=0 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=252 score=21.5 severity=high cves=3 ioc_urls=12 
+ref_urls=0
+[INFO] Enriched raw_item_id=253 score=6.0 severity=low cves=0 ioc_urls=5 
+ref_urls=0
+[INFO] Enriched raw_item_id=254 score=13.5 severity=high cves=1 ioc_urls=7 
+ref_urls=2
+[INFO] Enriched raw_item_id=255 score=11.0 severity=medium cves=0 ioc_urls=5 
+ref_urls=2
+[INFO] Enriched raw_item_id=256 score=24.0 severity=critical cves=1 ioc_urls=18 
+ref_urls=2
+2026-02-24 08:00:06,622 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-24 08:00:06,887 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-24 08:00:06,887 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-24 08:00:07,382 [INFO] [OK] Generated /home/kali/cti-watch/reports/cti_report_2026-02-24_0800.pdf
+2026-02-24 08:00:07,383 [WARNING] cti_report.pdf not found (maybe already named).
+2026-02-24 08:00:07,383 [INFO] === CTI Watch pipeline end ===
+2026-02-24 08:30:01,723 [INFO] Cleanup: deleting items older than 2026-01-25 08:30:01.722224
+2026-02-24 08:30:01,799 [INFO] Cleanup: deleted 40 raw items (+ linked rows).
+2026-02-27 09:15:57,007 [INFO] === CTI Watch pipeline start ===
+2026-02-27 09:15:57,009 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 main.py
+2026-02-27 09:16:07,169 [INFO] Cleanup: deleting items older than 2026-01-28 09:16:07.169427
+2026-02-27 09:16:07,246 [INFO] Cleanup: deleted 48 raw items (+ linked rows).
+2026-02-27 09:16:25,965 [INFO] [INFO] RSS sources found: 4
+[INFO] RSS collect: CISA Alerts -> 
+https://www.cisa.gov/cybersecurity-advisories/all.xml (category=advisory)
+[INFO] Fetched 30 items from CISA Alerts
+[INFO] Saved: inserted=17 skipped_dup=13
+[INFO] RSS collect: CERT-FR -> https://www.cert.ssi.gouv.fr/feed/ 
+(category=advisory)
+[INFO] Fetched 40 items from CERT-FR
+[INFO] Saved: inserted=32 skipped_dup=8
+[INFO] RSS collect: CISA KEV Updates -> ... (category=kev)
+[INFO] Fetched 0 items from CISA KEV Updates
+[INFO] Saved: inserted=0 skipped_dup=0
+[INFO] RSS collect: Project Zero -> 
+http://googleprojectzero.blogspot.com/feeds/posts/default (category=research)
+[INFO] Fetched 10 items from Project Zero
+[INFO] Saved: inserted=8 skipped_dup=2
+[INFO] API sources found: 0
+2026-02-27 09:16:25,965 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.enrich
+2026-02-27 09:16:27,187 [INFO] [INFO] Enrich: found 57 unprocessed raw items
+[INFO] Enriched raw_item_id=250 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=251 score=24.5 severity=critical cves=6 ioc_urls=7 
+ref_urls=11
+[INFO] Enriched raw_item_id=252 score=16.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=253 score=40.0 severity=critical cves=23 ioc_urls=7 
+ref_urls=15
+[INFO] Enriched raw_item_id=254 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=255 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=256 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=257 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=258 score=27.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=259 score=37.0 severity=critical cves=6 ioc_urls=8 
+ref_urls=11
+[INFO] Enriched raw_item_id=260 score=26.0 severity=critical cves=2 ioc_urls=4 
+ref_urls=6
+[INFO] Enriched raw_item_id=261 score=19.0 severity=high cves=2 ioc_urls=0 
+ref_urls=8
+[INFO] Enriched raw_item_id=262 score=23.5 severity=critical cves=4 ioc_urls=6 
+ref_urls=9
+[INFO] Enriched raw_item_id=263 score=20.0 severity=high cves=2 ioc_urls=20 
+ref_urls=8
+[INFO] Enriched raw_item_id=264 score=13.0 severity=high cves=1 ioc_urls=0 
+ref_urls=7
+[INFO] Enriched raw_item_id=265 score=17.5 severity=high cves=2 ioc_urls=3 
+ref_urls=7
+[INFO] Enriched raw_item_id=266 score=16.0 severity=high cves=1 ioc_urls=3 
+ref_urls=6
+[INFO] Enriched raw_item_id=267 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=268 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=269 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=270 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=271 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=272 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=273 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=274 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=275 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=276 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=277 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=278 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=279 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=280 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=281 score=5.0 severity=low cves=1 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=282 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=283 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=284 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=285 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=286 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=287 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=288 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=289 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=290 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=291 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=292 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=293 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=294 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=295 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=296 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=297 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=298 score=1.0 severity=low cves=0 ioc_urls=0 
+ref_urls=2
+[INFO] Enriched raw_item_id=299 score=13.5 severity=high cves=1 ioc_urls=11 
+ref_urls=4
+[INFO] Enriched raw_item_id=300 score=12.0 severity=medium cves=0 ioc_urls=15 
+ref_urls=1
+[INFO] Enriched raw_item_id=301 score=28.0 severity=critical cves=2 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=302 score=19.0 severity=high cves=0 ioc_urls=15 
+ref_urls=0
+[INFO] Enriched raw_item_id=303 score=21.5 severity=high cves=3 ioc_urls=12 
+ref_urls=0
+[INFO] Enriched raw_item_id=304 score=6.0 severity=low cves=0 ioc_urls=5 
+ref_urls=0
+[INFO] Enriched raw_item_id=305 score=13.5 severity=high cves=1 ioc_urls=7 
+ref_urls=2
+[INFO] Enriched raw_item_id=306 score=11.0 severity=medium cves=0 ioc_urls=5 
+ref_urls=2
+2026-02-27 09:16:27,187 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.mitre_map
+2026-02-27 09:16:27,506 [INFO] [INFO] Enrich: found 0 unprocessed raw items
+2026-02-27 09:16:27,506 [INFO] Run: /home/kali/cti-watch/.venv/bin/python3 -m app.report_pdf
+2026-02-27 09:16:28,052 [INFO] [OK] Generated /home/kali/cti-watch/reports/cti_report_2026-02-27_0916.pdf
+2026-02-27 09:16:28,052 [WARNING] cti_report.pdf not found (maybe already named).
+2026-02-27 09:16:28,052 [INFO] === CTI Watch pipeline end ===
+2026-03-03 08:30:01,436 [INFO] Cleanup: deleting items older than 2026-02-01 08:30:01.436859
+2026-03-03 08:30:01,574 [INFO] Cleanup: deleted 44 raw items (+ linked rows).
+2026-03-05 08:30:01,963 [INFO] Cleanup: deleting items older than 2026-02-03 08:30:01.963447
+2026-03-05 08:30:01,991 [INFO] Cleanup: deleted 6 raw items (+ linked rows).

@@ -1,0 +1,524 @@
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Dict, List, Tuple
+import re
+
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.units import cm
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import (
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
+    PageBreak, KeepTogether
+)
+from reportlab.lib import colors
+
+# Ensure models are registered
+import app.db.tables  # noqa: F401
+import app.db.enriched_tables  # noqa: F401
+import app.db.mitre_tables  # noqa: F401
+
+from app.db.database import SessionLocal
+from app.db.enriched_tables import EnrichedItem, EnrichedCVE, EnrichedIOC
+from app.db.mitre_tables import MitreMatch
+
+
+# -----------------------
+# Helpers
+# -----------------------
+def dedup_items_for_report(items, max_items: int):
+    """
+    Remove near-duplicates in the report view:
+    - prefer unique URL per source
+    - fallback to (source_name + title + published_at date)
+    Keep highest score first (items should already be sorted).
+    """
+    seen = set()
+    out = []
+    for it in items:
+        key_url = (it.source_name or "", (it.url or "").strip())
+        key_fallback = (it.source_name or "", (it.title or "").strip().lower(), fmt_dt(it.published_at)[:10])
+        key = key_url if key_url[1] else key_fallback
+
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(it)
+
+        if len(out) >= max_items:
+            break
+    return out
+
+def wrap_url_for_pdf(url: str, max_line: int = 70) -> str:
+    """
+    Wrap a URL into multiple lines for ReportLab by inserting <br/>.
+    No zero-width chars, no unsupported HTML tags.
+    """
+    if not url:
+        return ""
+
+    u = url.strip().rstrip("\\,")
+    # separators where it's safe to break
+    seps = ["/", "?", "&", "=", "-", "_", "."]
+
+    lines = []
+    cur = ""
+
+    for ch in u:
+        cur += ch
+        # break if line too long and we just passed a separator
+        if len(cur) >= max_line and any(cur.endswith(s) for s in seps):
+            lines.append(cur)
+            cur = ""
+
+    if cur:
+        lines.append(cur)
+
+    # If still a single giant chunk (rare), hard-split
+    if len(lines) == 1 and len(lines[0]) > max_line:
+        s = lines[0]
+        lines = [s[i:i+max_line] for i in range(0, len(s), max_line)]
+
+    return "<br/>".join(sanitize(x) for x in lines)
+
+
+
+def cap(lst: List[str], n: int) -> List[str]:
+    return lst[:n]
+
+def fmt_dt(dt) -> str:
+    if not dt:
+        return "—"
+    try:
+        return dt.strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        return str(dt)
+
+def sanitize(s: str) -> str:
+    # reportlab Paragraph is HTML-ish; escape minimal
+    if s is None:
+        return ""
+    return (
+        str(s)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+def clean_url(u: str) -> str:
+    if not u:
+        return ""
+    return u.strip().rstrip("\\,")  # remove artifacts
+
+def short(text: str, n: int) -> str:
+    t = (text or "").strip()
+    if len(t) <= n:
+        return t
+    return t[: n - 1] + "…"
+
+def severity_badge(sev: str) -> str:
+    sev = (sev or "").lower()
+    if sev == "critical":
+        return "CRITICAL"
+    if sev == "high":
+        return "HIGH"
+    if sev == "medium":
+        return "MEDIUM"
+    return "LOW"
+
+def severity_color(sev: str):
+    sev = (sev or "").lower()
+    if sev == "critical":
+        return colors.HexColor("#b00020")
+    if sev == "high":
+        return colors.HexColor("#d97706")
+    if sev == "medium":
+        return colors.HexColor("#2563eb")
+    return colors.HexColor("#374151")
+
+def get_iocs(db, raw_item_id: int) -> Dict[str, List[str]]:
+    rows = db.query(EnrichedIOC).filter(EnrichedIOC.raw_item_id == raw_item_id).all()
+    out = {"ip": [], "domain": [], "url": [], "hash": []}
+    for r in rows:
+        if r.ioc_type in out:
+            out[r.ioc_type].append(r.value)
+
+    # dedup + stable sort
+    for k in out:
+        out[k] = sorted(set(out[k]))
+    return out
+
+def get_cves(db, raw_item_id: int) -> List[str]:
+    rows = db.query(EnrichedCVE).filter(EnrichedCVE.raw_item_id == raw_item_id).all()
+    return sorted(set(r.cve for r in rows))
+
+def get_mitre(db, raw_item_id: int) -> List[Tuple[str, str, str, int]]:
+    rows = db.query(MitreMatch).filter(MitreMatch.raw_item_id == raw_item_id).all()
+    uniq = {}
+    for r in rows:
+        uniq[r.technique_id] = (r.technique_id, r.technique_name, r.tactic or "—", r.confidence)
+    return sorted(uniq.values(), key=lambda x: (-x[3], x[0]))
+
+def top_techniques(db, limit: int = 8) -> List[Tuple[str, str, int]]:
+    rows = db.query(MitreMatch).all()
+    counter = {}
+    name_map = {}
+    for r in rows:
+        counter[r.technique_id] = counter.get(r.technique_id, 0) + 1
+        name_map[r.technique_id] = r.technique_name
+    items = sorted(counter.items(), key=lambda x: -x[1])[:limit]
+    return [(tid, name_map.get(tid, ""), n) for tid, n in items]
+
+def top_vendors(db, limit: int = 8) -> List[Tuple[str, int]]:
+    rows = db.query(EnrichedItem.vendor).filter(EnrichedItem.vendor.isnot(None)).all()
+    counter = {}
+    for (v,) in rows:
+        v = (v or "").strip()
+        if not v:
+            continue
+        counter[v] = counter.get(v, 0) + 1
+    items = sorted(counter.items(), key=lambda x: -x[1])[:limit]
+    return items
+
+
+def build_executive_summary(it: EnrichedItem) -> str:
+    """
+    Very light heuristic summary to make items actionnable and readable.
+    """
+    title = (it.title or "").lower()
+    text = (it.content_text or "").lower()
+
+    if "known exploited vulnerabilities" in title or "known exploited vulnerabilities" in text:
+        return "Mise à jour KEV (exploitation confirmée). Prioriser patch/mitigations sur les CVE listées."
+    if "ongoing exploitation" in title or "ongoing exploitation" in text or "actively exploited" in text:
+        return "Exploitation en cours signalée. Vérifier exposition, patch urgent, surveiller logs et tentatives."
+    if "authentication bypass" in text or "bypass" in text:
+        return "Risque de contournement d’authentification. Prioriser patch et réduire exposition."
+    if "remote code execution" in text or " rce " in text:
+        return "Possibilité d’exécution de code à distance. Priorité élevée si service exposé."
+    return "Avis de sécurité. Vérifier impact (produits/versions) et appliquer correctifs disponibles."
+
+
+# -----------------------
+# Header / Footer
+# -----------------------
+
+def _header_footer(canvas, doc, report_title: str, generated_at: str):
+    canvas.saveState()
+    canvas.setFont("Helvetica", 9)
+    canvas.setFillColor(colors.grey)
+
+    # Header
+    canvas.drawString(doc.leftMargin, A4[1] - doc.topMargin + 0.6 * cm, report_title)
+    canvas.drawRightString(A4[0] - doc.rightMargin, A4[1] - doc.topMargin + 0.6 * cm, f"Généré : {generated_at}")
+
+    # Footer
+    canvas.drawString(doc.leftMargin, doc.bottomMargin - 0.6 * cm, "cti-watch")
+    canvas.drawRightString(A4[0] - doc.rightMargin, doc.bottomMargin - 0.6 * cm, f"Page {doc.page}")
+    canvas.restoreState()
+
+
+# -----------------------
+# PDF generation
+# -----------------------
+
+def build_pdf(output_path: str = "cti_report.pdf", max_items: int = 20):
+    styles = getSampleStyleSheet()
+
+    # Custom styles
+    title_style = ParagraphStyle(
+        "TitleBig",
+        parent=styles["Title"],
+        fontName="Helvetica-Bold",
+        fontSize=20,
+        leading=24,
+        spaceAfter=12,
+    )
+    h1 = ParagraphStyle(
+        "H1",
+        parent=styles["Heading1"],
+        fontName="Helvetica-Bold",
+        fontSize=14,
+        leading=18,
+        spaceBefore=10,
+        spaceAfter=6,
+    )
+    h2 = ParagraphStyle(
+        "H2",
+        parent=styles["Heading2"],
+        fontName="Helvetica-Bold",
+        fontSize=12,
+        leading=15,
+        spaceBefore=8,
+        spaceAfter=4,
+    )
+    body = ParagraphStyle(
+        "Body",
+        parent=styles["BodyText"],
+        fontName="Helvetica",
+        fontSize=10,
+        leading=13,
+    )
+    small = ParagraphStyle(
+        "Small",
+        parent=body,
+        fontSize=9,
+        leading=12,
+        textColor=colors.HexColor("#374151"),
+    )
+
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    report_title = "CTI Daily Report"
+
+    doc = SimpleDocTemplate(
+        output_path,
+        pagesize=A4,
+        leftMargin=2 * cm,
+        rightMargin=2 * cm,
+        topMargin=2 * cm,
+        bottomMargin=2 * cm,
+        title=report_title,
+        author="cti-watch",
+    )
+
+    story = []
+
+    with SessionLocal() as db:
+        # Items high/critical
+        raw_items = (
+            db.query(EnrichedItem)
+            .filter(EnrichedItem.severity.in_(["high", "critical"]))
+            .order_by(EnrichedItem.score.desc(), EnrichedItem.published_at.desc())
+            .limit(max_items * 5)   # on prend plus large pour pouvoir dédupliquer
+            .all()
+        )
+
+        items = dedup_items_for_report(raw_items, max_items=max_items)
+        dedup_removed = len(raw_items) - len(items)
+
+
+
+        total_enriched = db.query(EnrichedItem).count()
+        total_high = db.query(EnrichedItem).filter(EnrichedItem.severity == "high").count()
+        total_critical = db.query(EnrichedItem).filter(EnrichedItem.severity == "critical").count()
+
+        # -----------------------
+        # Cover / Summary page
+        # -----------------------
+        story.append(Paragraph(report_title, title_style))
+        story.append(Paragraph(f"<b>Date :</b> {generated_at}", body))
+        story.append(Paragraph("Synthèse automatique des sources CTI (RSS), enrichie (CVE/IOCs/MITRE) et priorisée.", small))
+        story.append(Spacer(1, 12))
+
+        story.append(Paragraph("1) Vue d’ensemble", h1))
+        overview = Table(
+            [
+                ["Items enrichis (total)", str(total_enriched)],
+                ["Critical", str(total_critical)],
+                ["High", str(total_high)],
+                ["Items inclus dans ce rapport", str(len(items))],
+                ["Doublons retirés (vue rapport)", str(dedup_removed)],
+
+            ],
+            colWidths=[9.0 * cm, 6.0 * cm],
+        )
+        overview.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), colors.whitesmoke),
+            ("GRID", (0, 0), (-1, -1), 0.6, colors.HexColor("#d1d5db")),
+            ("FONTNAME", (0, 0), (-1, -1), "Helvetica"),
+            ("FONTSIZE", (0, 0), (-1, -1), 10),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("ROWBACKGROUNDS", (0, 0), (-1, -1), [colors.whitesmoke, colors.HexColor("#f9fafb")]),
+        ]))
+        story.append(overview)
+        story.append(Spacer(1, 10))
+
+        # Top techniques
+        story.append(Paragraph("2) Top MITRE (aperçu)", h1))
+        tt = top_techniques(db, limit=8)
+        if tt:
+            ttab = Table(
+                [["Technique", "Nom", "Occ."]] + [[a, short(b, 70), str(c)] for a, b, c in tt],
+                colWidths=[2.2 * cm, 11.0 * cm, 1.3 * cm],
+            )
+            ttab.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f3f4f6")),
+                ("GRID", (0, 0), (-1, -1), 0.6, colors.HexColor("#d1d5db")),
+                ("FONTSIZE", (0, 0), (-1, -1), 9),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f9fafb")]),
+            ]))
+            story.append(ttab)
+        else:
+            story.append(Paragraph("Aucune technique MITRE trouvée.", body))
+
+        story.append(Spacer(1, 10))
+
+        # Top vendors
+        story.append(Paragraph("3) Top vendors (si détectés)", h1))
+        tv = top_vendors(db, limit=8)
+        if tv:
+            vtab = Table(
+                [["Vendor", "Occ."]] + [[v, str(n)] for v, n in tv],
+                colWidths=[13.2 * cm, 1.3 * cm],
+            )
+            vtab.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f3f4f6")),
+                ("GRID", (0, 0), (-1, -1), 0.6, colors.HexColor("#d1d5db")),
+                ("FONTSIZE", (0, 0), (-1, -1), 9),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f9fafb")]),
+            ]))
+            story.append(vtab)
+        else:
+            story.append(Paragraph("Aucun vendor détecté (ou feature non activée).", body))
+
+        story.append(Spacer(1, 10))
+
+        # Top items table (more readable)
+        story.append(Paragraph("4) Top items (high/critical)", h1))
+        quick_rows = [["ID", "Sev", "Score", "Date", "Titre"]]
+        for it in items[:12]:
+            title_para = Paragraph(sanitize(it.title or "—"), small)  # wrap auto
+            quick_rows.append([
+                str(it.raw_item_id),
+                severity_badge(it.severity),
+                f"{it.score:.1f}",
+                fmt_dt(it.published_at),
+                title_para,
+            ])
+            quick = Table(
+                quick_rows,
+                colWidths=[1.0*cm, 1.8*cm, 1.4*cm, 3.0*cm, 9.3*cm]
+            )
+        quick.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f3f4f6")),
+            ("GRID", (0, 0), (-1, -1), 0.6, colors.HexColor("#d1d5db")),
+            ("FONTSIZE", (0, 0), (-1, -1), 9),
+            ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f9fafb")]),
+            ("WORDWRAP", (4, 1), (4, -1), "CJK"),
+
+        ]))
+        story.append(quick)
+
+        story.append(PageBreak())
+
+        # -----------------------
+        # Detailed pages
+        # -----------------------
+        story.append(Paragraph("Détails des items", h1))
+        story.append(Paragraph("Les items ci-dessous sont priorisés (high/critical) et présentés de manière actionnable.", small))
+        story.append(Spacer(1, 10))
+
+        for it in items:
+            sev = severity_badge(it.severity)
+            sev_col = severity_color(it.severity)
+
+            title = sanitize(it.title or "—")
+            url = sanitize(clean_url(it.url or ""))
+            src = sanitize(it.source_name or "—")
+            dt = fmt_dt(it.published_at)
+
+            summary = sanitize(build_executive_summary(it))
+
+            # Gather details
+            cves = get_cves(db, it.raw_item_id)
+            iocs = get_iocs(db, it.raw_item_id)
+            mitre = get_mitre(db, it.raw_item_id)
+
+            cves_capped = cap(cves, 10)
+            ips = cap(iocs["ip"], 10)
+            domains = cap(iocs["domain"], 10)
+            urls = cap([clean_url(u) for u in iocs["url"]], 10)
+            urls_lines = "<br/>".join(wrap_url_for_pdf(u, max_line=75) for u in urls) if urls else "—"
+            urls_cell = Paragraph(urls_lines, small)
+
+            hashes = cap(iocs["hash"], 5)
+
+            # Start block as KeepTogether (avoid awkward page breaks)
+            block = []
+
+            block.append(Paragraph(
+                f"Item #{it.raw_item_id} — <font color='{sev_col.hexval()}'><b>{sev}</b></font> (score {it.score:.1f})",
+                h2
+            ))
+            block.append(Paragraph(f"<b>Titre :</b> {title}", body))
+            block.append(Paragraph(f"<b>Source :</b> {src}  —  <b>Date :</b> {dt}", body))
+            if url:
+                block.append(Paragraph(f"<b>Lien :</b> <a href='{url}' color='blue'>{short(url, 120)}</a>", body))
+
+            # Vendor/Product if present
+            if getattr(it, "vendor", None) or getattr(it, "product", None):
+                v = sanitize(getattr(it, "vendor", "") or "—")
+                p = sanitize(getattr(it, "product", "") or "—")
+                block.append(Paragraph(f"<b>Vendor/Product :</b> {v} / {p}", body))
+
+            block.append(Spacer(1, 6))
+            block.append(Paragraph(f"<b>Résumé :</b> {summary}", body))
+            block.append(Spacer(1, 6))
+
+            # MITRE
+            if mitre:
+                mitre_lines = []
+                for tid, name, tactic, conf in mitre[:6]:
+                    mitre_lines.append(f"{tid} ({conf}) — {sanitize(name)}")
+                block.append(Paragraph("<b>MITRE :</b> " + "<br/>".join(mitre_lines), small))
+            else:
+                block.append(Paragraph("<b>MITRE :</b> —", small))
+
+            block.append(Spacer(1, 6))
+
+            # CVEs
+            cve_text = ", ".join(cves_capped) if cves_capped else "—"
+            if len(cves) > 10:
+                cve_text += f" <font color='#6b7280'>(+{len(cves)-10} autres)</font>"
+            block.append(Paragraph(f"<b>CVE :</b> {sanitize(cve_text)}", body))
+
+            # IOCs as small table
+            ioc_rows = [
+                ["IOCs", "Valeurs (caps)"],
+                ["IPs", sanitize(", ".join(ips) if ips else "—")],
+                ["Domaines", sanitize(", ".join(domains) if domains else "—")],
+                ["URLs", urls_cell],
+                ["Hashes", sanitize(", ".join(hashes) if hashes else "—")],
+            ]
+            ioc_table = Table(ioc_rows, colWidths=[2.5 * cm, 12.0 * cm])
+            ioc_table.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f3f4f6")),
+                ("GRID", (0, 0), (-1, -1), 0.6, colors.HexColor("#d1d5db")),
+                ("FONTSIZE", (0, 0), (-1, -1), 9),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f9fafb")]),
+                ("WORDWRAP", (1, 1), (1, -1), "CJK"),
+            ]))
+            block.append(Spacer(1, 6))
+            block.append(ioc_table)
+            block.append(Spacer(1, 8))
+
+            # Excerpt
+            excerpt = " ".join((it.content_text or "").split())
+            excerpt = short(excerpt, 700)
+            block.append(Paragraph(f"<b>Extrait :</b> {sanitize(excerpt) if excerpt else '—'}", small))
+
+            block.append(Spacer(1, 10))
+            block.append(Paragraph("<font color='#9ca3af'>────────────────────────────────────────────</font>", small))
+            block.append(Spacer(1, 10))
+
+            story.append(KeepTogether(block))
+
+        # end with no extra pagebreak
+
+    doc.build(
+        story,
+        onFirstPage=lambda c, d: _header_footer(c, d, report_title, generated_at),
+        onLaterPages=lambda c, d: _header_footer(c, d, report_title, generated_at),
+    )
+
+
+if __name__ == "__main__":
+    build_pdf(output_path="cti_report.pdf", max_items=20)
+    print("[OK] Generated cti_report.pdf")
